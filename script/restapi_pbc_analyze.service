@@ -1,0 +1,18 @@
+[Unit]
+Description=PBC Analyze Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/data/workspace/vscode/vscodeProjects/pbc_analyze/src
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/data/workspace/vscode/vscodeProjects/pbc_analyze/src
+ExecStart=/root/anaconda3/envs/pbc_analyze/bin/python /data/workspace/vscode/vscodeProjects/pbc_analyze/src/restapi_pbc_analyze.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+apscheduler
+mysql.connector
+mysql
+openai
+traceback
+threading
+flask
